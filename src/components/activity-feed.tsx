@@ -162,14 +162,19 @@ function ActivityFeed() {
     );
   };
 
-  const filteredActivities = data.filter(
-    (activity) =>
-      matchesFilter(filters.type, activity.type) &&
-      matchesFilter(filters.status, activity.status) &&
-      matchesFilter(filters.subject, activity.subject) &&
-      matchesDateFilter(activity) &&
-      matchesSearchQuery(activity)
-  );
+  const filteredActivities = data
+    .filter(
+      (activity) =>
+        matchesFilter(filters.type, activity.type) &&
+        matchesFilter(filters.status, activity.status) &&
+        matchesFilter(filters.subject, activity.subject) &&
+        matchesDateFilter(activity) &&
+        matchesSearchQuery(activity)
+    )
+    .sort(
+      (a, b) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    );
 
   const dateFilterLabel = useMemo(() => {
     const hasDateRange = dateRange?.from || dateRange?.to;
